@@ -1429,9 +1429,11 @@ function retakeRealityQuiz() {
   realityAnswers = Array(realityQuestions.length).fill(null);
 
   realityQuizApp.innerHTML = "";
-  realityQuizIntro.hidden = false;
+  realityQuizIntro.hidden = true;
 
-  realityQuizIntro.scrollIntoView({ behavior: "smooth" });
+  renderRealityQuiz();
+
+  realityQuizApp.scrollIntoView({ behavior: "smooth" });
 }
 
 
