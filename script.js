@@ -9,7 +9,10 @@
       
     );
     let currentSession = null;
-    let savedCourseNames = new Set();
+let savedCourseNames = new Set();
+
+let currentAssessmentAttemptId = null;
+let savedAssessmentAttemptId = null;
     const pages = [...document.querySelectorAll("[data-page]")];
       const navLinks = [...document.querySelectorAll("[data-nav]")];
       const menuToggle = document.querySelector(".menu-toggle");
@@ -167,7 +170,55 @@ function updateSaveButtons() {
     button.disabled = isSaved;
   });
 }
+async function saveAssessmentHistory(
+  interestResults,
+  realityResults,
+  recommendations
+) {
+  if (!currentSession) {
+    showToast("Please log in to save your assessment history.");
+    return;
+  }
 
+  if (
+    !currentAssessmentAttemptId ||
+    savedAssessmentAttemptId === currentAssessmentAttemptId
+  ) {
+    return;
+  }
+
+  const savedRecommendations = recommendations.map((course) => ({
+    name: course.name,
+    category: course.category,
+    description: course.description,
+    interestMatch: course.interestMatch,
+    realityFit: course.realityFit,
+    overallScore: course.overallScore,
+    preparationAreas: course.preparationAreas
+  }));
+
+  try {
+    const { error } = await supabase
+      .from("assessment_history")
+      .insert({
+        user_id: currentSession.user.id,
+        interest_results: interestResults,
+        reality_results: realityResults,
+        recommendations: savedRecommendations
+      });
+
+    if (error) {
+      showToast("Unable to save assessment history: " + error.message);
+      return;
+    }
+
+    savedAssessmentAttemptId = currentAssessmentAttemptId;
+    showToast("Assessment results saved successfully!");
+  } catch (error) {
+    showToast("Unable to save assessment history. Please try again.");
+    console.error("Assessment history error:", error);
+  }
+}
 
       applyTheme(getPreferredTheme());
       
@@ -837,7 +888,10 @@ function calculateRealityResults() {
     JSON.stringify(summary)
   );
 localStorage.setItem("realityQuizCompleted", "true");
-  showRealityResults(summary);
+
+currentAssessmentAttemptId = Date.now().toString();
+
+showRealityResults(summary);
 }
 
 function renderInterestQuestion() {
@@ -1158,6 +1212,11 @@ function generateCourseRecommendations() {
   );
 
   const topCourses = rankedCourses.slice(0, 5);
+    saveAssessmentHistory(
+  interestResults,
+  realityResults,
+  topCourses
+);
 
   recommendationsContainer.innerHTML = `
     <div class="panel">
