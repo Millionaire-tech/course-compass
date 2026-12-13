@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Course Compass helps Filipino Senior High School students explore college courses and plan their next steps."
+    />
+    <meta name="theme-color" content="#4a4ff0" />
+    <title>Course Compass | Find your path forward</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#home" aria-label="Course Compass home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="17"></circle>
+              <path d="m24.8 15.2-3.1 6.5-6.5 3.1 3.1-6.5 6.5-3.1Z"></path>
+              <circle cx="20" cy="20" r="2"></circle>
+            </svg>
+          </span>
+          <span>Course <strong>Compass</strong></span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#home" data-nav="home">Home</a>
+          <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+          <a href="#assessments" data-nav="assessments">Assessments</a>
+          <a href="#courses" data-nav="courses">Explore Courses</a>
+          <a href="#scholarships" data-nav="scholarships">Scholarships</a>
+          <a href="#profile" data-nav="profile">My Profile</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path>
+            </svg>
+          </button>
+          <a class="button button-ghost login-link" href="#login">Log in</a>
+          <a class="button button-primary header-signup" href="#register">Get started</a>
+          <button class="button button-ghost" id="logout-button" type="button" hidden>
+  Log out
+</button>
+          <button class="icon-button menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+        <a href="#assessments" data-nav="assessments">Assessments</a>
+        <a href="#courses" data-nav="courses">Explore Courses</a>
+        <a href="#scholarships" data-nav="scholarships">Scholarships</a>
+        <a href="#profile" data-nav="profile">My Profile</a>
+        <div class="mobile-auth">
+          <a class="button button-secondary" href="#login">Log in</a>
+          <a class="button button-primary" href="#register">Create account</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page page-home is-active" id="home" data-page="home">
+        <div class="hero">
+          <div class="hero-orb hero-orb-one"></div>
+          <div class="hero-orb hero-orb-two"></div>
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                Made for Filipino SHS students
+              </span>
+              <h1>Your future has many paths. <span>Find the one that fits you.</span></h1>
+              <p class="hero-text">
+                Explore college courses, understand your options, and take your next step with more clarity and confidence.
+              </p>
+              <div class="hero-actions">
+                <a class="button button-primary button-large" href="#courses">
+                  Explore courses
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                </a>
+                <a class="text-link" href="#assessments">
+                  See how assessment works
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <div class="trust-row" aria-label="Platform features">
+                <span><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"></path></svg> Free to explore</span>
+                <span><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"></path></svg> Built for your journey</span>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Course planning preview">
+              <div class="visual-card main-preview">
+                <div class="preview-top">
+                  <span class="mini-brand">CC</span>
+                  <div>
+                    <small>Your course journey</small>
+                    <strong>Discover your direction</strong>
+                  </div>
+                  <span class="status-pill">Planning</span>
+                </div>
+                <div class="journey-line">
+                  <div class="journey-step is-done"><span>1</span><small>Interests</small></div>
+                  <div class="journey-progress"><i></i></div>
+                  <div class="journey-step"><span>2</span><small>Explore</small></div>
+                  <div class="journey-progress"></div>
+                  <div class="journey-step"><span>3</span><small>Plan</small></div>
+                </div>
+                <div class="preview-content">
+                  <p>Fields you might want to explore</p>
+                  <div class="field-card">
+                    <span class="field-icon blue">
+                      <svg viewBox="0 0 24 24"><path d="M8 18h8M10 22h4M8.5 14.5a6 6 0 1 1 7 0c-1 .7-1.5 1.4-1.5 2.5h-4c0-1.1-.5-1.8-1.5-2.5Z"></path></svg>
+                    </span>
+                    <div><strong>Technology & Innovation</strong><small>Design, build, and solve</small></div>
+                    <span class="match">Explore</span>
+                  </div>
+                  <div class="field-card">
+                    <span class="field-icon green">
+                      <svg viewBox="0 0 24 24"><path d="M12 22V10M5 12c4 0 7 2 7 6-4 0-7-2-7-6ZM19 5c-4 0-7 2-7 6 4 0 7-2 7-6Z"></path></svg>
+                    </span>
+                    <div><strong>Health & Life Sciences</strong><small>Care, discover, and improve lives</small></div>
+                    <span class="match">Explore</span>
+                  </div>
+                </div>
+              </div>
+              <div class="floating-card floating-one">
+                <span class="field-icon gold">
+                  <svg viewBox="0 0 24 24"><path d="M3 10 12 5l9 5-9 5-9-5Z"></path><path d="M6 12.5V17c3 2 9 2 12 0v-4.5"></path></svg>
+                </span>
+                <div><strong>100+ course paths</strong><small>organized by field</small></div>
+              </div>
+              <div class="floating-card floating-two">
+                <span class="check-badge">✓</span>
+                <div><strong>One step at a time</strong><small>No pressure, just guidance</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container intro-section">
+          <div class="section-heading centered">
+            <span class="section-kicker">HOW COURSE COMPASS HELPS</span>
+            <h2>Clarity for every step ahead</h2>
+            <p>Practical tools to help you move from “I’m not sure” to an informed shortlist.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-number">01</span>
+              <span class="feature-icon blue"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3 11.2V18h6v-3.8A6 6 0 0 0 12 3ZM9 21h6"></path></svg></span>
+              <h3>Understand yourself</h3>
+              <p>Reflect on your interests, strengths, and preferences before comparing possible paths.</p>
+              <a href="#assessments">View assessment intro <span>→</span></a>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">02</span>
+              <span class="feature-icon green"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22V5.5Z"></path></svg></span>
+              <h3>Explore course options</h3>
+              <p>Browse college programs by field and learn what each area of study is about.</p>
+              <a href="#courses">Browse course fields <span>→</span></a>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">03</span>
+              <span class="feature-icon gold"><svg viewBox="0 0 24 24"><path d="M5 21V10M12 21V3M19 21v-6"></path></svg></span>
+              <h3>Plan your next move</h3>
+              <p>Keep your shortlist, questions, and preparation steps together in one simple space.</p>
+              <a href="#dashboard">Preview dashboard <span>→</span></a>
+            </article>
+          </div>
+        </div>
+
+        <div class="container callout">
+          <div>
+            <span class="section-kicker light">START WHERE YOU ARE</span>
+            <h2>You don’t need all the answers today.</h2>
+            <p>Course Compass is here to help you ask better questions and explore possibilities at your own pace.</p>
+          </div>
+          <a class="button button-light button-large" href="#register">Create your free account <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="page inner-page" id="dashboard" data-page="dashboard">
+        <div class="container">
+          <div class="page-title dashboard-title">
+            <div>
+              <span class="section-kicker">YOUR SPACE</span>
+              <h1 id="dashboard-greeting">Good day!</h1>
+              <p>Here’s a simple view of your course exploration journey.</p>
+            </div>
+            <a class="button button-primary" href="#courses">Continue exploring <span>→</span></a>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel progress-panel">
+              <div class="panel-heading"><div><small>PROFILE PROGRESS</small><h2>Build your compass</h2></div><strong id="dashboard-progress-percent">25%</strong></div>
+              <div class="progress-track"><span id="dashboard-progress-bar" style="width: 25%"></span></div>
+              <ul class="check-list">
+                <li class="done"><span>✓</span> Create your account</li>
+                <li id="step-profile"><span>2</span> <a href="#profile">Complete your profile</a></li>
+                <li id="step-explore"><span>3</span> Explore course fields</li>
+              </ul>
+            </article>
+            <article class="panel next-step-panel">
+              <span class="field-icon blue large"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22V5.5Z"></path></svg></span>
+              <small>RECOMMENDED NEXT STEP</small>
+              <h2>Start with the Course Explorer</h2>
+              <p>Get familiar with broad study areas and save the ones you want to learn more about.</p>
+              <a class="button button-secondary" href="#courses">Explore now <span>→</span></a>
+            </article>
+            <article class="panel saved-panel">
+              <div class="panel-heading"><div><small>YOUR SHORTLIST</small><h2>Saved courses</h2></div><a href="#courses">View all</a></div>
+             <div id="saved-courses-list">
+  <div class="empty-state">
+    <span>☆</span>
+    <h3>No saved courses yet</h3>
+    <p>Courses you bookmark will appear here.</p>
+  </div>
+</div>
+            </article>
+            <article class="panel notes-panel">
+              <div class="panel-heading"><div><small>QUICK NOTE</small><h2>Questions to consider</h2></div></div>
+              <p>What subjects make you curious enough to keep learning, even when they get challenging?</p>
+              <button class="text-button" type="button" data-notice="Notes will be available in a future stage.">Add a note <span>＋</span></button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page inner-page" id="assessments" data-page="assessments">
+        <div class="container narrow">
+          <div class="assessment-hero">
+            <span class="feature-icon blue extra-large"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3 11.2V18h6v-3.8A6 6 0 0 0 12 3ZM9 21h6"></path></svg></span>
+            <span class="section-kicker">ASSESSMENT OVERVIEW</span>
+            <h1>A guided reflection, not a final verdict.</h1>
+            <p>Our future assessment experience will help you think about your interests, strengths, study preferences, and goals. It will not decide your future for you.</p>
+          </div>
+          <div class="steps-grid">
+            <article><span>1</span><h3>Reflect</h3><p>Answer thoughtful questions about the activities and subjects you enjoy.</p></article>
+            <article><span>2</span><h3>Discover</h3><p>See broad study areas that may be worth exploring based on your responses.</p></article>
+            <article><span>3</span><h3>Explore</h3><p>Research your options and discuss them with people you trust.</p></article>
+          </div>
+<div class="panel interest-quiz-intro">
+  <span class="section-kicker">INTEREST ASSESSMENT</span>
+  <h2>Discover what interests you</h2>
+  <p>
+    Answer 12 questions about the activities, subjects, and
+    problems you enjoy. Your answers will help build your
+    personal interest profile.
+  </p>
+  <p><strong>12 questions · No right or wrong answers</strong></p>
+  <button class="button button-primary" id="start-interest-quiz" type="button">
+  Start Interest Quiz →
+</button>
+
+<p id="interest-quiz-status" hidden>
+  ✓ Interest Quiz Completed
+</p>
+</div>
+
+<div id="interest-quiz-app"></div>
+
+<div class="panel reality-quiz-intro">
+  <span class="section-kicker">REALITY ASSESSMENT</span>
+  <h2>Understand your college readiness</h2>
+  <p>
+    Reflect on your study habits, available time, learning preferences,
+    and possible challenges as you prepare for college.
+  </p>
+  <p>
+    <strong>8 questions · 5 choices each · No right or wrong answers</strong>
+  </p>
+  <p>
+    Your answers help identify areas where you may need preparation
+    or support. They do not determine what courses you can pursue.
+  </p>
+  <button class="button button-primary" id="start-reality-quiz" type="button">
+    Start Reality Quiz →
+  </button>
+</div>
+
+<div id="reality-quiz-app"></div>
+<div id="course-recommendations"></div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="page inner-page" id="courses" data-page="courses">
+        <div class="container">
+          <div class="page-title">
+            <div><span class="section-kicker">COURSE EXPLORER</span><h1>Explore fields of study</h1><p>Start broad. Choose an area that interests you to see sample college programs.</p></div>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filter course fields">
+            <button class="filter-chip is-active" type="button" data-filter="all">All fields</button>
+            <button class="filter-chip" type="button" data-filter="stem">STEM</button>
+            <button class="filter-chip" type="button" data-filter="business">Business</button>
+            <button class="filter-chip" type="button" data-filter="humanities">Humanities</button>
+            <button class="filter-chip" type="button" data-filter="creative">Creative</button>
+          </div>
+          <div class="course-grid">
+            <article class="course-card" data-category="stem">
+              <span class="course-art blue"><svg viewBox="0 0 48 48"><path d="M17 37h14M20 42h8M17 30a12 12 0 1 1 14 0c-2 1.5-3 3-3 5h-8c0-2-1-3.5-3-5Z"></path></svg></span>
+              <span class="tag">STEM</span><h2>Engineering & Technology</h2><p>Build systems, solve practical problems, and shape the tools people use.</p>
+              <div class="course-examples"><span>Computer Science</span><span>Civil Engineering</span><span>IT</span></div>
+              <button class="card-link" type="button" data-notice="Detailed course guides will be added in a future stage.">View field guide <span>→</span></button>
+            </article>
+            <article class="course-card" data-category="stem">
+              <span class="course-art green"><svg viewBox="0 0 48 48"><path d="M24 43V20M11 24c8 0 13 4 13 12-8 0-13-4-13-12ZM37 10c-8 0-13 4-13 12 8 0 13-4 13-12Z"></path></svg></span>
+              <span class="tag">STEM</span><h2>Health & Life Sciences</h2><p>Study living systems and contribute to health, care, and scientific discovery.</p>
+              <div class="course-examples"><span>Nursing</span><span>Biology</span><span>Pharmacy</span></div>
+              <button class="card-link" type="button" data-notice="Detailed course guides will be added in a future stage.">View field guide <span>→</span></button>
+            </article>
+            <article class="course-card" data-category="business">
+              <span class="course-art gold"><svg viewBox="0 0 48 48"><path d="M9 39V22M24 39V9M39 39V28M5 43h38"></path></svg></span>
+              <span class="tag">BUSINESS</span><h2>Business & Management</h2><p>Learn how organizations create value, lead teams, and make decisions.</p>
+              <div class="course-examples"><span>Accountancy</span><span>Marketing</span><span>Entrepreneurship</span></div>
+              <button class="card-link" type="button" data-notice="Detailed course guides will be added in a future stage.">View field guide <span>→</span></button>
+            </article>
+            <article class="course-card" data-category="humanities">
+              <span class="course-art purple"><svg viewBox="0 0 48 48"><path d="M8 12h32v25H8zM14 19h20M14 25h14M14 31h17"></path></svg></span>
+              <span class="tag">HUMANITIES</span><h2>Education & Social Sciences</h2><p>Understand people, communities, learning, and the systems around us.</p>
+              <div class="course-examples"><span>Education</span><span>Psychology</span><span>Political Science</span></div>
+              <button class="card-link" type="button" data-notice="Detailed course guides will be added in a future stage.">View field guide <span>→</span></button>
+            </article>
+            <article class="course-card" data-category="creative">
+              <span class="course-art coral"><svg viewBox="0 0 48 48"><path d="M24 7a17 17 0 1 0 0 34h3a4 4 0 0 0 0-8h-2a3 3 0 0 1 0-6h7a9 9 0 0 0 0-18l-8-2Z"></path><circle cx="16" cy="18" r="2"></circle><circle cx="22" cy="13" r="2"></circle></svg></span>
+              <span class="tag">CREATIVE</span><h2>Arts, Design & Media</h2><p>Communicate ideas and shape experiences through visual and digital media.</p>
+              <div class="course-examples"><span>Multimedia Arts</span><span>Communication</span><span>Architecture</span></div>
+              <button class="card-link" type="button" data-notice="Detailed course guides will be added in a future stage.">View field guide <span>→</span></button>
+            </article>
+            <article class="course-card" data-category="humanities">
+              <span class="course-art blue"><svg viewBox="0 0 48 48"><path d="m7 21 17-9 17 9-17 9-17-9Z"></path><path d="M13 26v9c6 4 16 4 22 0v-9"></path></svg></span>
+              <span class="tag">SERVICE</span><h2>Public Service & Hospitality</h2><p>Support communities and create meaningful experiences for others.</p>
+              <div class="course-examples"><span>Tourism</span><span>Public Administration</span><span>Social Work</span></div>
+              <button class="card-link" type="button" data-notice="Detailed course guides will be added in a future stage.">View field guide <span>→</span></button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page inner-page" id="scholarships" data-page="scholarships">
+        <div class="container">
+          <div class="page-title">
+            <div><span class="section-kicker">FINANCIAL AID</span><h1>Scholarship planning</h1><p>Use this space to understand common requirements and prepare for verified opportunities.</p></div>
+          </div>
+          <div class="scholarship-layout">
+            <div class="scholarship-main">
+              <div class="disclaimer"><strong>Important:</strong> Course Compass does not list active scholarship offers yet. Always verify details directly with schools, government agencies, or official providers.</div>
+              <h2>Build your application readiness</h2>
+              <div class="readiness-list">
+                <article><span>01</span><div><h3>Organize school records</h3><p>Keep digital and printed copies of grades, certificates, and valid identification where applicable.</p></div></article>
+                <article><span>02</span><div><h3>Draft your personal story</h3><p>Reflect on your goals, community, achievements, and reasons for pursuing your chosen field.</p></div></article>
+                <article><span>03</span><div><h3>Track official deadlines</h3><p>Use a calendar and record requirements only from verified, official sources.</p></div></article>
+              </div>
+            </div>
+            <aside class="panel checklist-card">
+              <span class="feature-icon gold"><svg viewBox="0 0 24 24"><path d="M7 3h10v3H7zM5 5h14v16H5zM8 11l2 2 5-5M8 17h8"></path></svg></span>
+              <h2>Starter checklist</h2>
+              <label><input type="checkbox" /> Latest report card</label>
+              <label><input type="checkbox" /> School certificates</label>
+              <label><input type="checkbox" /> Personal statement draft</label>
+              <label><input type="checkbox" /> List of official sources</label>
+              <p>Your checklist is temporary in this visual preview.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page inner-page" id="profile" data-page="profile">
+        <div class="container profile-container">
+          <div class="page-title"><div><span class="section-kicker">MY ACCOUNT</span><h1>Profile & settings</h1><p>Personalize your Course Compass experience.</p></div></div>
+          <div class="profile-layout">
+            <aside class="profile-summary panel">
+              <span class="avatar" id="profile-avatar">?</span>
+              <h2 id="profile-name">Your name</h2>
+              <p id="profile-sub">Add your grade level and strand</p>
+              <p class="profile-email" id="profile-email"></p>
+              <div class="profile-completion"><span><small>Profile completion</small><strong id="profile-completion-percent">0%</strong></span><div class="progress-track"><i id="profile-completion-bar" style="width: 0%"></i></div></div>
+            </aside>
+            <div class="settings-stack">
+              <div class="profile-prompt" id="profile-onboarding" hidden>
+                <div>
+                  <strong>Welcome! Let’s finish your profile.</strong>
+                  <p>Tell us your grade level and strand so we can personalize your experience.</p>
+                </div>
+                <a class="text-link" href="#dashboard">Skip for now</a>
+              </div>
+<form class="panel settings-form" id="profile-form">
+  <div class="panel-heading">
+    <div>
+      <small>PERSONAL DETAILS</small>
+      <h2>About you</h2>
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <label>
+      <span>First name</span>
+      <input type="text" id="profile-first-name" required />
+    </label>
+
+    <label>
+      <span>Last name</span>
+      <input type="text" id="profile-last-name" required />
+    </label>
+
+    <label>
+      <span>Grade level</span>
+      <select id="profile-grade" required>
+        <option value="">Select grade level</option>
+        <option value="Grade 11">Grade 11</option>
+        <option value="Grade 12">Grade 12</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Current strand</span>
+      <select id="profile-strand" required>
+        <option value="">Select your strand</option>
+        <option value="General Academic Strand">General Academic Strand</option>
+        <option value="STEM">STEM</option>
+        <option value="ABM">ABM</option>
+        <option value="HUMSS">HUMSS</option>
+        <option value="TVL">TVL</option>
+        <option value="Arts and Design">Arts and Design</option>
+      </select>
+    </label>
+  </div>
+
+  <button class="button button-primary" type="submit">
+    Save changes
+  </button>
+</form>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page auth-page" id="login" data-page="login">
+        <div class="auth-shell">
+          <div class="auth-message">
+            <a class="brand auth-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"></circle><path d="m24.8 15.2-3.1 6.5-6.5 3.1 3.1-6.5 6.5-3.1Z"></path><circle cx="20" cy="20" r="2"></circle></svg></span><span>Course <strong>Compass</strong></span></a>
+            <div><span class="section-kicker light">WELCOME BACK</span><h1>Continue finding your way forward.</h1><p>Your saved options and planning space will be ready when account features are connected.</p></div>
+            <a href="#home">← Back to home</a>
+          </div>
+          <div class="auth-form-wrap">
+            <form class="auth-form" id="login-form">
+  <span class="section-kicker">STUDENT LOGIN</span>
+  <h2>Welcome back</h2>
+  <p>Enter your details to continue.</p>
+
+  <label>
+    <span>Email address</span>
+    <input type="email" id="login-email" placeholder="you@example.com" required />
+  </label>
+
+  <label>
+    <span>Password</span>
+    <input type="password" id="login-password" placeholder="Enter your password" required />
+  </label>
+
+  <div class="form-options">
+    <label class="checkbox-label">
+      <input type="checkbox" /> Remember me
+    </label>
+    <button type="button" class="text-button" data-notice="Password recovery will be connected in a future stage.">
+      Forgot password?
+    </button>
+  </div>
+
+  <button class="button button-primary button-full" type="submit">Log in</button>
+
+  <p class="auth-switch">New to Course Compass? <a href="#register">Create an account</a></p>
+</form>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="page auth-page" id="register" data-page="register">
+        <div class="auth-shell">
+          <div class="auth-message register-message">
+            <a class="brand auth-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"></circle><path d="m24.8 15.2-3.1 6.5-6.5 3.1 3.1-6.5 6.5-3.1Z"></path><circle cx="20" cy="20" r="2"></circle></svg></span><span>Course <strong>Compass</strong></span></a>
+            <div><span class="section-kicker light">YOUR JOURNEY STARTS HERE</span><h1>Create space for your next big decision.</h1><p>Explore possibilities, organize your thoughts, and build a plan at your own pace.</p></div>
+            <a href="#home">← Back to home</a>
+          </div>
+          <div class="auth-form-wrap">
+            <form class="auth-form register-form" id="register-form">
+    <span class="section-kicker">CREATE ACCOUNT</span>
+    <h2>Let’s get you started</h2>
+    <p>Create an account to begin your Course Compass journey.</p>
+
+    <div class="form-grid">
+      <label>
+        <span>First name</span>
+        <input type="text" id="register-first-name" placeholder="First name" required />
+      </label>
+
+      <label>
+        <span>Last name</span>
+        <input type="text" id="register-last-name" placeholder="Last name" required />
+      </label>
+    </div>
+
+    <label>
+      <span>Email address</span>
+      <input type="email" id="register-email" placeholder="you@example.com" required />
+    </label>
+
+    <label>
+      <span>Password</span>
+      <input type="password" id="register-password" placeholder="At least 8 characters" minlength="8" required />
+    </label>
+
+    <button class="button button-primary button-full" type="submit">Create account</button>
+
+    <p class="auth-switch">Already have an account? <a href="#login">Log in</a></p>
+  </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"></circle><path d="m24.8 15.2-3.1 6.5-6.5 3.1 3.1-6.5 6.5-3.1Z"></path><circle cx="20" cy="20" r="2"></circle></svg></span><span>Course <strong>Compass</strong></span></a>
+        <p>Helping Filipino students explore college paths with clarity.</p>
+        <span>Visual foundation · Stage 1</span>
+      </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
