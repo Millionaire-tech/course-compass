@@ -123,7 +123,121 @@ async function loadSavedCourses() {
   renderSavedCourses();
   updateSaveButtons();
 }
+async function loadAssessmentHistory() {
+  const container = document.getElementById("assessment-history-list");
 
+  if (!container) return;
+
+  if (!currentSession) {
+    renderAssessmentHistory([]);
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from("assessment_history")
+    .select("id, interest_results, reality_results, recommendations, created_at")
+    .eq("user_id", currentSession.user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Assessment history loading error:", error);
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>Unable to load history</h3>
+        <p>Please refresh the page and try again.</p>
+      </div>
+    `;
+    return;
+  }
+
+  renderAssessmentHistory(data || []);
+}
+
+function renderAssessmentHistory(history) {
+  const container = document.getElementById("assessment-history-list");
+
+  if (!container) return;
+
+  if (history.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <span>◷</span>
+        <h3>No assessment history yet</h3>
+        <p>Complete both quizzes to save your results here.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = history.map((attempt) => {
+    const date = new Date(attempt.created_at).toLocaleString(
+      "en-PH",
+      {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }
+    );
+
+    const interests = attempt.interest_results || [];
+    const reality = attempt.reality_results || {};
+    const recommendations = attempt.recommendations || [];
+
+    const interestHTML = interests.map((item) => `
+      <li>
+        ${escapeHistoryText(item.category)}:
+        ${Number(item.percentage || 0).toFixed(1)}%
+      </li>
+    `).join("");
+
+    const recommendationsHTML = recommendations.map((course, index) => `
+      <li>
+        <strong>${index + 1}. ${escapeHistoryText(course.name)}</strong>
+        <span>
+          Overall: ${Number(course.overallScore || 0).toFixed(1)}%
+        </span>
+      </li>
+    `).join("");
+
+    return `
+      <article class="history-item">
+        <div class="history-item-heading">
+          <h3>Assessment Attempt</h3>
+          <small>${escapeHistoryText(date)}</small>
+        </div>
+
+        <div class="history-result">
+          <strong>Interest Profile</strong>
+          <ul>${interestHTML || "<li>No interest results available.</li>"}</ul>
+        </div>
+
+        <div class="history-result">
+          <strong>Reality Assessment</strong>
+          <p>
+            Academic readiness:
+            ${Number(reality.academicPercentage || 0).toFixed(1)}%
+          </p>
+        </div>
+
+        <div class="history-result">
+          <strong>Top Course Recommendations</strong>
+          <ol>
+            ${recommendationsHTML || "<li>No recommendations available.</li>"}
+          </ol>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function escapeHistoryText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
 function renderSavedCourses() {
   const container = document.getElementById("saved-courses-list");
 
@@ -1705,6 +1819,8 @@ supabase.auth.onAuthStateChange((event, session) => {
   currentSession = session;
   updateAuthUI();
 loadSavedCourses();
+      loadAssessmentHistory();
+    
   if (event === "SIGNED_OUT") {
     window.location.hash = "#home";
     showToast("You have logged out successfully.");
@@ -1721,6 +1837,7 @@ supabase.auth.getSession().then(({ data, error }) => {
 updateAuthUI();
 showPage();
 loadSavedCourses();
+    loadAssessmentHistory();
 });
 
 document.getElementById("logout-button")?.addEventListener("click", async () => {
