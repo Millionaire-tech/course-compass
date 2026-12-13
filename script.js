@@ -469,9 +469,11 @@ document.addEventListener("click", async (event) => {
       });
 
     const interestQuizButton = document.getElementById("start-interest-quiz");
-    if (localStorage.getItem("interestQuizCompleted") === "true") {
+
+if (localStorage.getItem("interestQuizCompleted") === "true") {
   document.getElementById("interest-quiz-status").hidden = false;
-  interestQuizButton.hidden = true;
+  interestQuizButton.hidden = false;
+  interestQuizButton.textContent = "Retake Interest Quiz";
 }
     const interestQuizApp = document.getElementById("interest-quiz-app");
 
@@ -830,7 +832,8 @@ const courseCatalog = [
 ];
 
 if (localStorage.getItem("realityQuizCompleted") === "true") {
-  realityQuizButton.hidden = true;
+  realityQuizButton.hidden = false;
+  realityQuizButton.textContent = "Retake Reality Quiz";
 
   if (!document.getElementById("reality-quiz-status")) {
     realityQuizIntro.insertAdjacentHTML(
@@ -1487,7 +1490,10 @@ function calculateInterestResults() {
 localStorage.setItem("interestQuizCompleted", "true");
 
 document.getElementById("interest-quiz-status").hidden = false;
-document.getElementById("start-interest-quiz").hidden = true;
+
+const interestButton = document.getElementById("start-interest-quiz");
+interestButton.hidden = false;
+interestButton.textContent = "Retake Interest Quiz";
 
 interestQuizApp.innerHTML = "";
 
