@@ -9,7 +9,7 @@
       
     );
     let currentSession = null;
-let savedCourseNames = new Set();
+let savedProgramNames = new Set();
 
 let currentAssessmentAttemptId = null;
 let savedAssessmentAttemptId = null;
@@ -22,14 +22,14 @@ let savedAssessmentAttemptId = null;
       const validPages = pages.map((page) => page.dataset.page);
       
       function getPreferredTheme() {
-        const savedTheme = localStorage.getItem("course-compass-theme");
+        const savedTheme = localStorage.getItem("program-compass-theme");
         if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
         return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       
       function applyTheme(theme) {
         document.documentElement.dataset.theme = theme;
-        localStorage.setItem("course-compass-theme", theme);
+        localStorage.setItem("program-compass-theme", theme);
       
         const isDark = theme === "dark";
         document.querySelectorAll(".theme-toggle").forEach((button) => {
@@ -99,28 +99,28 @@ let savedAssessmentAttemptId = null;
       }
       
 
-async function loadSavedCourses() {
+async function loadSavedPrograms() {
   if (!currentSession) {
-    savedCourseNames.clear();
-    renderSavedCourses();
+    savedProgramNames.clear();
+    renderSavedPrograms();
     return;
   }
 
   const { data, error } = await supabase
-    .from("saved_courses")
-    .select("course_name")
+    .from("saved_programs")
+    .select("program_name")
     .eq("user_id", currentSession.user.id);
 
   if (error) {
-    showToast("Unable to load saved courses.");
+    showToast("Unable to load saved programs.");
     return;
   }
 
-  savedCourseNames = new Set(
-    data.map((course) => course.course_name)
+  savedProgramNames = new Set(
+    data.map((program) => program.program_name)
   );
 
-  renderSavedCourses();
+  renderSavedPrograms();
   updateSaveButtons();
 }
 async function loadAssessmentHistory() {
@@ -189,11 +189,11 @@ function renderAssessmentHistory(history) {
       </li>
     `).join("");
 
-    const recommendationsHTML = recommendations.map((course, index) => `
+    const recommendationsHTML = recommendations.map((program, index) => `
       <li>
-        <strong>${index + 1}. ${escapeHistoryText(course.name)}</strong>
+        <strong>${index + 1}. ${escapeHistoryText(program.name)}</strong>
         <span>
-          Overall: ${Number(course.overallScore || 0).toFixed(1)}%
+          Overall: ${Number(program.overallScore || 0).toFixed(1)}%
         </span>
       </li>
     `).join("");
@@ -219,7 +219,7 @@ function renderAssessmentHistory(history) {
         </div>
 
         <div class="history-result">
-          <strong>Top Course Recommendations</strong>
+          <strong>Top Program Recommendations</strong>
           <ol>
             ${recommendationsHTML || "<li>No recommendations available.</li>"}
           </ol>
@@ -238,36 +238,36 @@ function escapeHistoryText(value) {
     "'": "&#39;"
   })[character]);
 }
-function renderSavedCourses() {
-  const container = document.getElementById("saved-courses-list");
+function renderSavedPrograms() {
+  const container = document.getElementById("saved-programs-list");
 
   if (!container) return;
 
-  if (savedCourseNames.size === 0) {
+  if (savedProgramNames.size === 0) {
     container.innerHTML = `
       <div class="empty-state">
         <span>☆</span>
-        <h3>No saved courses yet</h3>
-        <p>Courses you bookmark will appear here.</p>
+        <h3>No saved programs yet</h3>
+        <p>Programs you bookmark will appear here.</p>
       </div>
     `;
     return;
   }
 
-  container.innerHTML = [...savedCourseNames].map((name) => `
-    <div class="saved-course-item">
-      <span class="saved-course-icon" aria-hidden="true">
+  container.innerHTML = [...savedProgramNames].map((name) => `
+    <div class="saved-program-item">
+      <span class="saved-program-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1Z"></path></svg>
       </span>
-      <div class="saved-course-info">
+      <div class="saved-program-info">
         <h3>${name}</h3>
         <small>Saved to your shortlist</small>
       </div>
       <button
-        class="remove-saved-course"
+        class="remove-saved-program"
         type="button"
-        data-remove-course="${name}"
-        aria-label="Remove ${name} from saved courses"
+        data-remove-program="${name}"
+        aria-label="Remove ${name} from saved programs"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
         <span class="remove-label">Remove</span>
@@ -277,10 +277,10 @@ function renderSavedCourses() {
 }
 
 function updateSaveButtons() {
-  document.querySelectorAll(".save-course-button").forEach((button) => {
-    const isSaved = savedCourseNames.has(button.dataset.saveCourse);
+  document.querySelectorAll(".save-program-button").forEach((button) => {
+    const isSaved = savedProgramNames.has(button.dataset.saveProgram);
 
-    button.textContent = isSaved ? "✓ Saved" : "☆ Save Course";
+    button.textContent = isSaved ? "✓ Saved" : "☆ Save Program";
     button.disabled = isSaved;
   });
 }
@@ -301,14 +301,14 @@ async function saveAssessmentHistory(
     return;
   }
 
-  const savedRecommendations = recommendations.map((course) => ({
-    name: course.name,
-    category: course.category,
-    description: course.description,
-    interestMatch: course.interestMatch,
-    realityFit: course.realityFit,
-    overallScore: course.overallScore,
-    preparationAreas: course.preparationAreas
+  const savedRecommendations = recommendations.map((program) => ({
+    name: program.name,
+    category: program.category,
+    description: program.description,
+    interestMatch: program.interestMatch,
+    realityFit: program.realityFit,
+    overallScore: program.overallScore,
+    preparationAreas: program.preparationAreas
   }));
 
   try {
@@ -355,45 +355,45 @@ async function saveAssessmentHistory(
 
 
 document.addEventListener("click", async (event) => {
-  const saveButton = event.target.closest(".save-course-button");
-  const removeButton = event.target.closest(".remove-saved-course");
+  const saveButton = event.target.closest(".save-program-button");
+  const removeButton = event.target.closest(".remove-saved-program");
 
   if (saveButton) {
     if (!currentSession) {
-      showToast("Please log in to save courses.");
+      showToast("Please log in to save programs.");
       return;
     }
 
-    const courseName = saveButton.dataset.saveCourse;
+    const programName = saveButton.dataset.saveProgram;
 
-    if (savedCourseNames.has(courseName)) return;
+    if (savedProgramNames.has(programName)) return;
 
     saveButton.disabled = true;
     saveButton.textContent = "Saving...";
 
     const { error } = await supabase
-      .from("saved_courses")
+      .from("saved_programs")
       .insert({
         user_id: currentSession.user.id,
-        course_name: courseName
+        program_name: programName
       });
 
     if (error) {
       saveButton.disabled = false;
-      saveButton.textContent = "☆ Save Course";
+      saveButton.textContent = "☆ Save Program";
       showToast(error.message);
       return;
     }
 
-    savedCourseNames.add(courseName);
+    savedProgramNames.add(programName);
     updateSaveButtons();
-    renderSavedCourses();
-    showToast("Course saved successfully!");
+    renderSavedPrograms();
+    showToast("Program saved successfully!");
   }
 
   if (removeButton) {
-    const courseName = removeButton.dataset.removeCourse;
-    const item = removeButton.closest(".saved-course-item");
+    const programName = removeButton.dataset.removeProgram;
+    const item = removeButton.closest(".saved-program-item");
 
     if (removeButton.disabled) return;
 
@@ -408,10 +408,10 @@ document.addEventListener("click", async (event) => {
     // Delete in the database while the press animation plays
     const [{ error }] = await Promise.all([
       supabase
-        .from("saved_courses")
+        .from("saved_programs")
         .delete()
         .eq("user_id", currentSession.user.id)
-        .eq("course_name", courseName),
+        .eq("program_name", programName),
       wait(300)
     ]);
 
@@ -431,16 +431,16 @@ document.addEventListener("click", async (event) => {
       await wait(480);
     }
 
-    savedCourseNames.delete(courseName);
+    savedProgramNames.delete(programName);
 
-    if (item && savedCourseNames.size > 0) {
+    if (item && savedProgramNames.size > 0) {
       item.remove();
     } else {
-      renderSavedCourses();
+      renderSavedPrograms();
     }
 
     updateSaveButtons();
-    showToast("Course removed successfully.");
+    showToast("Program removed successfully.");
   }
 });
 
@@ -461,7 +461,7 @@ document.addEventListener("click", async (event) => {
             chip.classList.toggle("is-active", chip === button);
           });
       
-          document.querySelectorAll(".course-card").forEach((card) => {
+          document.querySelectorAll(".program-card").forEach((card) => {
             const shouldShow = filter === "all" || card.dataset.category === filter;
             card.classList.toggle("is-hidden", !shouldShow);
           });
@@ -723,7 +723,7 @@ const realityQuizApp = document.getElementById("reality-quiz-app");
 const realityQuizButton = document.getElementById("start-reality-quiz");
 
 
-const courseCatalog = [
+const programCatalog = [
   {
     name: "BS Nursing",
     category: "Healthcare",
@@ -1001,7 +1001,7 @@ function calculateRealityResults() {
   };
 
   localStorage.setItem(
-    "courseCompassRealityResults",
+    "programCompassRealityResults",
     JSON.stringify(summary)
   );
 localStorage.setItem("realityQuizCompleted", "true");
@@ -1231,7 +1231,7 @@ function showRealityResults(summary) {
           Use these results to identify what you can prepare for.
           You can improve your skills, seek guidance, explore scholarships,
           and learn more about the requirements of different college programs.
-          A challenging area does not mean you cannot pursue a course.
+          A challenging area does not mean you cannot pursue a program.
         </p>
       </div>
 
@@ -1247,21 +1247,21 @@ function showRealityResults(summary) {
 
   document.getElementById("retake-reality-quiz")
     .addEventListener("click", retakeRealityQuiz);
-    generateCourseRecommendations();
+    generateProgramRecommendations();
 }
 
 
-function generateCourseRecommendations() {
+function generateProgramRecommendations() {
   const recommendationsContainer = document.getElementById(
-    "course-recommendations"
+    "program-recommendations"
   );
 
   const interestResults = JSON.parse(
-    localStorage.getItem("courseCompassInterestResults") || "null"
+    localStorage.getItem("programCompassInterestResults") || "null"
   );
 
   const realityResults = JSON.parse(
-    localStorage.getItem("courseCompassRealityResults") || "null"
+    localStorage.getItem("programCompassRealityResults") || "null"
   );
 
   if (!recommendationsContainer || !interestResults || !realityResults) {
@@ -1288,8 +1288,8 @@ function generateCourseRecommendations() {
     practical: "Hands-on activities"
   };
 
-  const rankedCourses = courseCatalog.map((course) => {
-    const matchedInterests = course.interests.filter(
+  const rankedPrograms = programCatalog.map((program) => {
+    const matchedInterests = program.interests.filter(
       (interest) => interestScores[interest] !== undefined
     );
 
@@ -1298,7 +1298,7 @@ function generateCourseRecommendations() {
       0
     );
 
-    const realityValues = course.realityNeeds
+    const realityValues = program.realityNeeds
       .filter((need) => realityScores[need] !== undefined)
       .map((need) => realityScores[need]);
 
@@ -1310,12 +1310,12 @@ function generateCourseRecommendations() {
     const overallScore =
       (interestMatch * 50 + realityFit * 30) / 80;
 
-    const preparationAreas = course.realityNeeds
+    const preparationAreas = program.realityNeeds
       .filter((need) => realityScores[need] <= 2)
       .map((need) => categoryNames[need] || need);
 
     return {
-      ...course,
+      ...program,
       matchedInterests,
       interestMatch: Math.round(interestMatch),
       realityFit: Math.round(realityFit),
@@ -1324,21 +1324,21 @@ function generateCourseRecommendations() {
     };
   });
 
-  rankedCourses.sort(
+  rankedPrograms.sort(
     (a, b) => b.overallScore - a.overallScore
   );
 
-  const topCourses = rankedCourses.slice(0, 5);
+  const topPrograms = rankedPrograms.slice(0, 5);
     saveAssessmentHistory(
   interestResults,
   realityResults,
-  topCourses
+  topPrograms
 );
 
   recommendationsContainer.innerHTML = `
     <div class="panel">
       <span class="section-kicker">YOUR COURSE MATCHES</span>
-      <h2>Your Initial Course Recommendations</h2>
+      <h2>Your Initial Program Recommendations</h2>
       <p>
         These programs are ranked using your Interest Quiz and
         Reality Quiz responses. Explore them as possible options,
@@ -1347,35 +1347,35 @@ function generateCourseRecommendations() {
     </div>
 
     <div class="recommendation-list">
-      ${topCourses.map((course, index) => `
-        <article class="panel course-recommendation-card">
+      ${topPrograms.map((program, index) => `
+        <article class="panel program-recommendation-card">
           <span class="section-kicker">
             RECOMMENDATION #${index + 1}
           </span>
 
-          <h3>${course.name}</h3>
-<p>${course.description}</p>
+          <h3>${program.name}</h3>
+<p>${program.description}</p>
 
 <button
-  class="button button-secondary save-course-button"
+  class="button button-secondary save-program-button"
   type="button"
-  data-save-course="${course.name}"
+  data-save-program="${program.name}"
 >
-  ☆ Save Course
+  ☆ Save Program
 </button>
 
           <div class="recommendation-scores">
             <p>
               <strong>Overall Score:</strong>
-              ${course.overallScore}%
+              ${program.overallScore}%
             </p>
             <p>
               <strong>Interest Match:</strong>
-              ${course.interestMatch}%
+              ${program.interestMatch}%
             </p>
             <p>
               <strong>Reality Fit:</strong>
-              ${course.realityFit}%
+              ${program.realityFit}%
             </p>
           </div>
 
@@ -1383,8 +1383,8 @@ function generateCourseRecommendations() {
             <h4>Interest Match</h4>
             <p>
               ${
-                course.matchedInterests.length
-                  ? course.matchedInterests.join(", ")
+                program.matchedInterests.length
+                  ? program.matchedInterests.join(", ")
                   : "No direct interest category match was found."
               }
             </p>
@@ -1394,25 +1394,25 @@ function generateCourseRecommendations() {
             <h4>Things to Prepare For</h4>
             <p>
               ${
-                course.preparationAreas.length
-                  ? course.preparationAreas.join(", ")
-                  : "You did not report low comfort in the areas mapped to this course."
+                program.preparationAreas.length
+                  ? program.preparationAreas.join(", ")
+                  : "You did not report low comfort in the areas mapped to this program."
               }
             </p>
           </div>
 
           <div class="interest-results-note">
-            <h4>Why Was This Course Recommended?</h4>
+            <h4>Why Was This Program Recommended?</h4>
             <p>
-              This course was recommended because it connects with
+              This program was recommended because it connects with
               your interests in
               ${
-                course.matchedInterests.length
-                  ? course.matchedInterests.join(" and ")
-                  : "several areas in the course catalog"
+                program.matchedInterests.length
+                  ? program.matchedInterests.join(" and ")
+                  : "several areas in the program catalog"
               }.
-              It received an Interest Match of ${course.interestMatch}%
-              and a Reality Fit of ${course.realityFit}% based on
+              It received an Interest Match of ${program.interestMatch}%
+              and a Reality Fit of ${program.realityFit}% based on
               the areas mapped to this program.
             </p>
           </div>
@@ -1483,7 +1483,7 @@ function calculateInterestResults() {
     .sort((a, b) => b.percentage - a.percentage);
 
   localStorage.setItem(
-    "courseCompassInterestResults",
+    "programCompassInterestResults",
     JSON.stringify(results)
   );
 
@@ -1522,7 +1522,7 @@ function showInterestResults(results) {
       <p class="interest-results-intro">
         Based on your answers, here are the areas that currently match
         your interests. Use these results as a guide when exploring
-        possible college courses.
+        possible college programs.
       </p>
 
       <div class="top-interest-card">
@@ -1722,7 +1722,7 @@ function renderProfile() {
 
   // Dashboard progress: account (25) + profile (50) + explored interests (25)
   const profileDone = isProfileComplete(user);
-  const exploreDone = !!localStorage.getItem("courseCompassInterestResults");
+  const exploreDone = !!localStorage.getItem("programCompassInterestResults");
   const total = 25 + (profileDone ? 50 : 0) + (exploreDone ? 25 : 0);
   document.getElementById("dashboard-progress-percent").textContent = `${total}%`;
   document.getElementById("dashboard-progress-bar").style.width = `${total}%`;
@@ -1826,7 +1826,7 @@ function updateAuthUI() {
 supabase.auth.onAuthStateChange((event, session) => {
   currentSession = session;
   updateAuthUI();
-loadSavedCourses();
+loadSavedPrograms();
       loadAssessmentHistory();
     
   if (event === "SIGNED_OUT") {
@@ -1844,7 +1844,7 @@ supabase.auth.getSession().then(({ data, error }) => {
   currentSession = data.session;
 updateAuthUI();
 showPage();
-loadSavedCourses();
+loadSavedPrograms();
     loadAssessmentHistory();
 });
 
@@ -1863,11 +1863,11 @@ document.getElementById("logout-button")?.addEventListener("click", async () => 
 });
 
 const savedInterestResults = localStorage.getItem(
-  "courseCompassInterestResults"
+  "programCompassInterestResults"
 );
 
 const savedRealityResults = localStorage.getItem(
-  "courseCompassRealityResults"
+  "programCompassRealityResults"
 );
 
 if (savedInterestResults && savedRealityResults) {
